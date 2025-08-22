@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: CompleteProject
+  datasource:
+    url: jdbc:mysql://localhost:3306/security_role
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  security:
+    jwt:
+      expiration: '86400000'
+      secret: +J+Zibuvs+NNzjSexgMAfOpWrspqsQorDa+S1B2PWEk=
+  debug: true
+
+logging:
+  level:
+    root: INFO
+    com.SGLotus: DEBUG
+
+#Swagger Information
+#to disable the OpenAPI endpoint
+#to disable swagger UI
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+  show-actuator: false
+
+
+jwt:
+  access-secret: ${JWT_ACCESS_SECRET:your-very-secure-access-secret}  # Env var
+  refresh-secret: ${JWT_REFRESH_SECRET:your-very-secure-refresh-secret}  # Separate for refresh
+  access-expiration: 900000  # 15 min
+  refresh-expiration: 604800000  # 7 days
+
+app:
+  security:
+    # In prod, set via env vars / Vault
+    access-ttl-seconds: 900
+    refresh-ttl-seconds: 604800
