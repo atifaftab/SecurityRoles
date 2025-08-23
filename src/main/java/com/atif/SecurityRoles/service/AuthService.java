@@ -49,6 +49,22 @@ public class AuthService {
         return issueTokens(u);
     }
 
+    public AuthResponse registerWithRole(RegisterRequest req, String roleName) {
+        if (users.existsByEmail(req.email())) throw new IllegalArgumentException("Email already registered");
+        var userRole = roles.findByName("ROLE_ADMIN").orElseGet(() -> roles.save(Role.builder().name("ROLE_ADMIN").build()));
+        var u = User.builder()
+                .email(req.email())
+                .passwordHash(encoder.encode(req.password()))
+                .fullName(req.fullName())
+                .username(req.username())
+                .roles(Set.of(userRole))
+                .enabled(true)
+                .accountNonLocked(true)
+                .build();
+        users.save(u);
+        return issueTokens(u);
+    }
+
     public AuthResponse login(AuthRequest req) {
         if (loginAttempts.isLocked(req.email()))
             throw new BadCredentialsException("Account temporarily locked due to failed attempts");
@@ -106,4 +122,6 @@ public class AuthService {
             tokens.save(t);
         });
     }
+
+
 }
